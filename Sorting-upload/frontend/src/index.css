@@ -1,0 +1,264 @@
+@import "tailwindcss";
+
+@theme {
+  /* Ocean breeze palette: ocean cyan + light green, on pale aqua */
+  --color-ink: #eef6f9; /* page background (sea mist) */
+  --color-ink-2: #ffffff; /* surfaces: sidebar, cards */
+  --color-ink-3: #e1eff4; /* hover / subtle fills (light ocean) */
+  --color-panel: #ffffff; /* panels */
+  --color-line: #cfe2ea; /* borders (soft ocean) */
+
+  --color-fg: #0f3543; /* primary text (deep sea) */
+  --color-muted: #4d6b78; /* secondary text */
+  --color-muted-2: #84a0ab; /* tertiary text */
+
+  --color-accent: #0891b2; /* ocean cyan */
+  --color-accent-soft: #06b6d4; /* bright cyan */
+  --color-sorted: #22c55e; /* light green */
+  --color-compare: #f59e0b; /* amber pop */
+
+  /* Extra (non-Tailwind) semantic colors used by canvases/cells */
+  --color-track: #a9cdda;
+  --color-checked: #d6eaf1;
+  --color-edge: #bcd9e3;
+  --color-node-visited: #5e94a8;
+  --color-node-border: #2c6b7d;
+  --hero-glow: rgba(8, 145, 178, 0.16);
+
+  --font-display: "Inter", "Segoe UI", system-ui, sans-serif;
+}
+
+:root {
+  color-scheme: light;
+}
+
+/* ===================== THEMES ===================== */
+/* Ocean is the default (defined in @theme above). The blocks below override
+   the tokens when the matching data-theme is set on <html>. */
+
+[data-theme="coffee"] {
+  color-scheme: light;
+  --color-ink: #f4ece2;
+  --color-ink-2: #fdf8f1;
+  --color-ink-3: #ece0d2;
+  --color-panel: #fdf8f1;
+  --color-line: #e2d3c1;
+  --color-fg: #3a2a20;
+  --color-muted: #6f5946;
+  --color-muted-2: #9b8470;
+  --color-accent: #8a5a2b;
+  --color-accent-soft: #a56e3a;
+  --color-sorted: #4d7c2f;
+  --color-compare: #d98324;
+  --color-track: #cdb89f;
+  --color-checked: #e8d6c2;
+  --color-edge: #d8c7b2;
+  --color-node-visited: #c9a989;
+  --color-node-border: #8a6a4f;
+  --hero-glow: rgba(138, 90, 43, 0.14);
+}
+
+[data-theme="mint"] {
+  color-scheme: light;
+  --color-ink: #ecfaf3;
+  --color-ink-2: #ffffff;
+  --color-ink-3: #ddf3e9;
+  --color-panel: #ffffff;
+  --color-line: #c8e9db;
+  --color-fg: #11392c;
+  --color-muted: #43705f;
+  --color-muted-2: #82a99a;
+  --color-accent: #0d9488;
+  --color-accent-soft: #14b8a6;
+  --color-sorted: #16a34a;
+  --color-compare: #f59e0b;
+  --color-track: #b6ddcb;
+  --color-checked: #d4f0e4;
+  --color-edge: #c2e6d8;
+  --color-node-visited: #5fa98c;
+  --color-node-border: #1f6b52;
+  --hero-glow: rgba(13, 148, 136, 0.16);
+}
+
+[data-theme="midnight"] {
+  color-scheme: dark;
+  --color-ink: #0b0f12;
+  --color-ink-2: #141a20;
+  --color-ink-3: #1e262e;
+  --color-panel: #141a20;
+  --color-line: #2a333c;
+  --color-fg: #e6edf2;
+  --color-muted: #97a6b1;
+  --color-muted-2: #6c7b87;
+  --color-accent: #0891b2;
+  --color-accent-soft: #22d3ee;
+  --color-sorted: #22c55e;
+  --color-compare: #f59e0b;
+  --color-track: #38444f;
+  --color-checked: #233039;
+  --color-edge: #2c3742;
+  --color-node-visited: #3f6b7a;
+  --color-node-border: #5b8595;
+  --hero-glow: rgba(8, 145, 178, 0.22);
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--color-ink);
+  color: var(--color-fg);
+  font-family: var(--font-display);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Thin custom scrollbars */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-track) transparent;
+}
+*::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+*::-webkit-scrollbar-thumb {
+  background: var(--color-track);
+  border-radius: 999px;
+}
+*::-webkit-scrollbar-thumb:hover {
+  background: var(--color-node-visited);
+}
+
+/* Range slider styling */
+input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 4px;
+  background: var(--color-ink-3);
+  border-radius: 999px;
+  outline: none;
+}
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--color-accent);
+  cursor: pointer;
+  border: 2px solid var(--color-ink-2);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.18);
+}
+input[type="range"]::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--color-accent);
+  cursor: pointer;
+  border: 2px solid var(--color-ink-2);
+}
+
+/* Prism syntax highlighting (light theme, GitHub-like) */
+pre[class*="language-"],
+code[class*="language-"] {
+  color: #24292e;
+  font-family: "Cascadia Code", "Fira Code", Consolas, monospace;
+  font-size: 14px;
+  line-height: 1.6;
+  tab-size: 4;
+}
+pre[class*="language-"] {
+  margin: 0;
+  background: transparent;
+}
+.token.comment,
+.token.prolog,
+.token.doctype,
+.token.cdata {
+  color: #6a737d;
+}
+.token.punctuation {
+  color: #24292e;
+}
+.token.keyword,
+.token.boolean {
+  color: #d73a49;
+}
+.token.function {
+  color: #6f42c1;
+}
+.token.class-name {
+  color: #6f42c1;
+}
+.token.string,
+.token.char {
+  color: #032f62;
+}
+.token.number {
+  color: #005cc5;
+}
+.token.operator,
+.token.entity,
+.token.url {
+  color: #24292e;
+  background: transparent;
+}
+.token.builtin,
+.token.property {
+  color: #005cc5;
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.animate-fade-up {
+  animation: fadeUp 0.5s ease both;
+}
+
+/* Dark syntax highlighting for the Midnight theme */
+[data-theme="midnight"] pre[class*="language-"],
+[data-theme="midnight"] code[class*="language-"] {
+  color: #d4d4d4;
+}
+[data-theme="midnight"] .token.comment,
+[data-theme="midnight"] .token.prolog,
+[data-theme="midnight"] .token.doctype,
+[data-theme="midnight"] .token.cdata {
+  color: #6a9955;
+}
+[data-theme="midnight"] .token.punctuation,
+[data-theme="midnight"] .token.operator {
+  color: #d4d4d4;
+}
+[data-theme="midnight"] .token.keyword,
+[data-theme="midnight"] .token.boolean {
+  color: #c586c0;
+}
+[data-theme="midnight"] .token.function {
+  color: #dcdcaa;
+}
+[data-theme="midnight"] .token.class-name {
+  color: #4ec9b0;
+}
+[data-theme="midnight"] .token.string,
+[data-theme="midnight"] .token.char {
+  color: #ce9178;
+}
+[data-theme="midnight"] .token.number {
+  color: #b5cea8;
+}
+[data-theme="midnight"] .token.builtin,
+[data-theme="midnight"] .token.property {
+  color: #9cdcfe;
+}
